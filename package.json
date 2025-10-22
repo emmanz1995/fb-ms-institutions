@@ -1,0 +1,68 @@
+{
+  "name": "fb-ms-institutions",
+  "version": "0.0.1",
+  "main": "app.js",
+  "scripts": {
+    "test": "jest --passWithNoTests",
+    "test:coverage": "jest --coverage --passWithNoTests",
+    "build": "tsc",
+    "start": "node build/app.js",
+    "format": "prettier --write '{src,tests}/**/*.ts'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "cron": "^4.1.0",
+    "express": "^4.21.2",
+    "lodash": "^4.17.21",
+    "mongoose": "^8.9.5"
+  },
+  "jest": {
+    "coverageDirectory": "coverage/",
+    "collectCoverageFrom": [
+      "src/**/*.{js,jsx,ts,tsx}"
+    ],
+    "coveragePathIgnorePatterns": [
+      "/node_modules/",
+      "dist/",
+      "coverage/",
+      "tests/",
+      "src/index.js",
+      "src/app.js",
+      "src/server.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statemetns": 90,
+        "functions": 95
+      }
+    },
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/build/",
+      "/tests/"
+    ],
+    "roots": [
+      "<rootDir>/"
+    ],
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/test/**/*.+(ts|js)",
+      "**/?(*.)+(spec|test).+(ts|js)"
+    ],
+    "transform": {
+      "^.+\\.(ts|tsx)$": "ts-jest"
+    },
+    "verbose": true
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.5",
+    "tsx": "^4.19.3"
+  }
+}
