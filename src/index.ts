@@ -1,6 +1,5 @@
-import path from 'path';
 import { CronJob } from 'cron';
-import { FsConnector } from './connector';
+import { APIConnector, InstitutionService } from './connector';
 import { Service } from './api/service';
 import { institutions } from './mongo';
 import {
@@ -9,26 +8,34 @@ import {
   SearchInstitutions,
   GetById,
 } from './mongo/operations';
+import { getCreds } from './helpers';
 
-const filepath = path.resolve(
-  __dirname,
-  './institutionHoldings/institutions.json'
-);
+const { baseUrl } = getCreds();
 
-const connector = new FsConnector(filepath);
+// polymorphic api/filesystem switcher
+const connector = new APIConnector(baseUrl);
+const institutionService = new InstitutionService(connector);
+
 const searchByName = new SearchInstitutions(institutions);
 const getList = new GetList(institutions);
 const getById = new GetById(institutions);
-export const service = new Service({ searchByName, getList, getById });
+const bulkWriteToDB = new BulkOps(institutions);
+export const service = new Service({
+  searchByName,
+  getList,
+  getById,
+  bulkWriteToDB,
+});
 
 const bulkOperation = new BulkOps(institutions);
 
 export const startSyncingJob = () => {
   new CronJob(
     '* * 16 1 1 7',
+    // '* * * * * *',
     async function () {
       await bulkOperation.bulkWriteInstitutions(
-        await connector.getInstitutions()
+        await institutionService.getInstitutions()
       );
       console.log('Institutions sync successful 🚀');
     },

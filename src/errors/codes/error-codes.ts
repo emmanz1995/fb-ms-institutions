@@ -1,0 +1,21 @@
+export enum ErrorCode {
+  INTERNAL = 'fb_00',
+  BAD_REQUEST = 'fb_01',
+  NOT_FOUND = 'fb_02',
+  UNAUTHORIZED = 'fb_03',
+  UNPROCESSABLE = 'fb_04',
+  FORBIDDEN = 'fb_05',
+  AXIOS_ERROR = 'fb_10',
+  DATABASE_ERROR = 'fb_20',
+}
+
+export enum HttpStatus {
+  OK = 200,
+  BAD_REQUEST = 400,
+  UNAUTHORIZED = 401,
+  FORBIDDEN = 403,
+  NOT_FOUND = 404,
+  UNPROCESSABLE_ENTITY = 422,
+  INTERNAL_SERVER_ERROR = 500,
+  BAD_GATEWAY = 502,
+}

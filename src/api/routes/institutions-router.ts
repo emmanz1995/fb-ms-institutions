@@ -3,25 +3,27 @@ import { service } from '../../index';
 
 const router = express.Router();
 
-router.get('/', async (req: Request, res: Response) => {
+router.post('/', async (req: Request, res: Response) => {});
+
+router.get('/', async (req: Request, res: Response, next: NextFunction) => {
   const { text } = req.query;
   try {
     const resp = await service.searchInstitutionsByName(text);
     res.status(200).send(resp);
   } catch (err: any) {
-    res.status(500).send({ message: err.message });
+    next(err);
     console.log(err);
   }
 });
 
-router.get('/all', async (req: Request, res: Response) => {
+router.get('/all', async (req: Request, res: Response, next: NextFunction) => {
   const page = Number(req.query.page);
   const limit = Number(req.query.limit);
   try {
     const resp = await service.lookupInstitutions(page, limit);
     res.status(200).send(resp);
   } catch (err: any) {
-    res.status(500).send({ message: err.message });
+    next(err);
     console.log(err);
   }
 });

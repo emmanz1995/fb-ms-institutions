@@ -1,11 +1,11 @@
 import mongoose from 'mongoose';
 
-const connectDB = async () => {
-  const { DB_PASSWORD, DB_USERNAME, DB_NAME } = process.env;
+const connectDB = async (): Promise<void> => {
+  const { DB_PASSWORD, DB_USERNAME, DB_NAME, DB_HOST, DB_PORT } = process.env;
 
   try {
     await mongoose.connect(
-      `mongodb+srv://${DB_USERNAME}:${DB_PASSWORD}@cluster0.im4ha.mongodb.net/${DB_NAME}?retryWrites=true&w=majority&appName=Cluster0`
+      `mongodb://${DB_USERNAME}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?authSource=admin`
     );
     console.log('Connected to MongoDB');
   } catch (err: any) {

@@ -1,11 +1,8 @@
 import fs from 'fs';
 import { Institutions } from '../models/institutions-model';
+import { IConnector } from './type';
 
-interface IFsConnector {
-  getInstitutions(): Promise<Array<Institutions>>;
-}
-
-class FsConnector implements IFsConnector {
+class FsConnector implements IConnector {
   private readonly filepath: string;
   constructor(filepath: string) {
     this.filepath = filepath;

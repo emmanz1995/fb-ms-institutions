@@ -1,13 +1,15 @@
 import express, { Request, Response } from 'express';
+import 'express-async-errors';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import connectDB from './mongo/connectDB';
 import institutionsRouter from './api/routes/institutions-router';
 import { startSyncingJob } from './index';
+import { errorHandler } from './middleware';
 
 dotenv.config();
 const app = express();
-const PORT = 8084;
+const PORT: number = 8084;
 
 app.get('/', (req: Request, res: Response) => {
   res.send({ message: 'Institutions service running' });
@@ -22,6 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/v1/institutions', institutionsRouter);
+app.use(errorHandler);
 
 startSyncingJob();
 

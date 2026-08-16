@@ -1,5 +1,7 @@
 import { Model } from 'mongoose';
 import { Institutions } from '../../models/institutions-model';
+import { FinboticsInternalHTTPError } from '../../errors';
+import { ErrorCode, HttpStatus } from '../../errors/codes';
 
 interface IBulkOps {
   bulkWriteInstitutions(data: Institutions[]): Promise<any>;
@@ -21,19 +23,25 @@ class BulkOps implements IBulkOps {
         },
       }));
 
+      if (data.length === 0) {
+        return [];
+      }
+
       const response = await this.model.bulkWrite(bulkOps);
       console.log('Matched', response.matchedCount);
       console.log(`Modified: ${response.modifiedCount}`);
       console.log(`Inserted: ${response.upsertedCount}`);
 
-      if (data.length === 0) {
-        return [];
-      }
-
       return response;
     } catch (err: any) {
       console.log(err.message);
-      throw err;
+      throw new FinboticsInternalHTTPError(
+        'Internal Server Error',
+        ErrorCode.INTERNAL,
+        HttpStatus.INTERNAL_SERVER_ERROR,
+        true,
+        { errReason: err.message }
+      );
     }
   }
 }
