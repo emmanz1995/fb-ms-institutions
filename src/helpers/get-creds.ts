@@ -5,11 +5,11 @@ export const getCreds = () => {
     SECRET_KEY: secretKey,
   } = process.env;
 
-  const envVars: any = {};
-
-  envVars.baseUrl = baseUrl;
-  envVars.secretId = secretId;
-  envVars.secretKey = secretKey;
+  const envVars: any = {
+    baseUrl: baseUrl,
+    secretId: secretId,
+    secretKey: secretKey,
+  };
 
   return envVars;
 };
